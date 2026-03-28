@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honor of Kings — Noticias</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@600;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --gold:     #c8a84b;
+  --gold-lt:  #f2d878;
+  --gold-dk:  #7a5a18;
+  --crimson:  #7a1515;
+  --bg:       #07050a;
+  --bg2:      #0f0c14;
+  --ink:      #ede0c4;
+  --ink-dim:  #a89878;
+  --border:   rgba(200,168,75,0.22);
+  --card-bg:  rgba(18,12,22,0.92);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(122,21,21,0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 0% 100%,  rgba(200,168,75,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 100% 100%, rgba(200,168,75,0.06) 0%, transparent 60%);
+}
+
+/* ── LOGO / HEADER ── */
+header {
+  text-align: center;
+  padding: 56px 24px 40px;
+  position: relative;
+}
+
+.logo-wrap {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+.logo-wrap img {
+  height: 64px;
+  width: auto;
+  filter: drop-shadow(0 0 18px rgba(200,168,75,0.55));
+}
+
+/* Fallback logo drawn with CSS if image fails */
+.logo-fallback {
+  font-family: 'IM Fell English SC', serif;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #f8eaa0 0%, #c8a84b 45%, #7a5a18 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(200,168,75,0.5));
+  line-height: 1;
+}
+
+.header-ornament {
+  display: flex; align-items: center; gap: 14px;
+  justify-content: center; margin-bottom: 8px;
+}
+.header-ornament::before,
+.header-ornament::after {
+  content: '';
+  flex: 1; max-width: 200px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.gem {
+  width: 7px; height: 7px;
+  background: var(--gold-lt);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.header-tagline {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.55em;
+  color: var(--gold-dk);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* ── BADGE DE FECHA ── */
+.date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--gold-dk);
+  border: 1px solid var(--border);
+  padding: 5px 16px;
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+/* ── HERO BANNER ── */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  max-height: 520px;
+  overflow: hidden;
+}
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: brightness(0.75);
+}
+.hero-banner::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, var(--bg) 100%);
+}
+.hero-banner-text {
+  position: absolute;
+  bottom: 32px; left: 0; right: 0;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 4px 14px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  background: rgba(7,5,10,0.5);
+}
+.hero-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: #f8eaa0;
+  text-shadow: 0 0 40px rgba(200,168,75,0.6), 0 2px 8px rgba(0,0,0,0.9);
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+/* ── INTRO PÁRRAFO ── */
+.intro {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 64px;
+}
+.intro p {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink-dim);
+  font-style: italic;
+  line-height: 1.8;
+}
+.divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px auto;
+}
+
+/* ── CARDS GRID ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 72px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 30px rgba(200,168,75,0.12);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover::before { opacity: 1; }
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.88);
+  transition: filter 0.3s, transform 0.4s;
+}
+.card:hover .card-img {
+  filter: brightness(1);
+  transform: scale(1.03);
+}
+.card-img-wrap {
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+.card-body {
+  padding: 22px 24px 26px;
+}
+.card-category {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.45em;
+  color: var(--gold-dk);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: #f0dda0;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+.card-desc {
+  font-size: 0.92rem;
+  color: var(--ink-dim);
+  line-height: 1.7;
+}
+.card-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  border: 1px solid rgba(200,168,75,0.3);
+  padding: 3px 12px;
+  text-transform: uppercase;
+}
+
+/* ── FEATURED (horizontal) ── */
+.card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.card.featured .card-img-wrap {
+  aspect-ratio: auto;
+  min-height: 260px;
+}
+.card.featured .card-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: center;
+}
+.card.featured .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 36px;
+}
+.card.featured .card-title {
+  font-size: 1.7rem;
+}
+.card.featured .card-desc {
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .card.featured {
+    grid-template-columns: 1fr;
+  }
+  .card.featured .card-img-wrap {
+    aspect-ratio: 16/9;
+    min-height: unset;
+  }
+  .card.featured .card-body {
+    padding: 22px 24px 28px;
+  }
+  .card.featured .card-title { font-size: 1.4rem; }
+}
+
+/* ── ESPORTS BANNER ── */
+.esports-banner {
+  position: relative;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 72px;
+}
+.esports-banner img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  filter: brightness(0.45);
+  display: block;
+}
+.esports-banner-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 10px;
+}
+.esports-eyebrow {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.esports-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  letter-spacing: 0.1em;
+  color: #f8eaa0;
+  text-shadow: 0 0 30px rgba(200,168,75,0.5);
+  line-height: 1.15;
+}
+.esports-detail {
+  font-size: 0.92rem;
+  color: var(--ink-dim);
+  max-width: 520px;
+}
+.esports-pill {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--bg);
+  background: linear-gradient(135deg, #f8eaa0, #c8a84b);
+  padding: 6px 22px;
+  text-transform: uppercase;
+  margin-top: 6px;
+  clip-path: polygon(8px 0%,calc(100% - 8px) 0%,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.footer-logo {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--gold-dk);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(168,152,120,0.55);
+  line-height: 1.8;
+}
+.footer-copy a {
+  color: var(--gold-dk);
+  text-decoration: none;
+}
+.footer-copy a:hover { color: var(--gold); }
+.footer-divider {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dk), transparent);
+  margin: 16px auto;
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo-wrap">
+    <!-- Logo oficial de HoK desde CDN público -->
+    <img
+      src="https://www.honorofkings.com/global-en/images/logo.png"
+      alt="Honor of Kings"
+      onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='block';"
+    >
+    <div class="logo-fallback" style="display:none">Honor of Kings</div>
+  </div>
+  <div class="header-ornament">
+    <div class="gem"></div>
+    <span style="font-family:'Cormorant SC',serif;font-size:0.62rem;letter-spacing:0.5em;color:var(--gold-dk);text-transform:uppercase;">Noticias del Gorge</span>
+    <div class="gem"></div>
+  </div>
+  <div class="date-badge">⚔ Marzo 2026 ⚔</div>
+</header>
+
+<!-- ── HERO BANNER (imagen del Flow Update) ── -->
+<div class="hero-banner">
+  <img
+    src="https://i0.wp.com/www.reimarufiles.com/wp-content/uploads/2026/03/EN-38.jpg?fit=1920%2C1080&ssl=1"
+    alt="Honor of Kings Flow Update"
+    loading="eager"
+  >
+  <div class="hero-banner-text">
+    <div class="hero-tag">Actualización Principal</div>
+    <div class="hero-title">Flow Update — Marzo 2026</div>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="divider"></div>
+    <p>
+      El mundo de The Gorge nunca se detiene. Esta semana Honor of Kings lanzó su gran actualización "Flow", 
+      trae un héroe nuevo, eventos especiales y la llegada oficial del juego a India. 
+      Aquí todo lo que necesitas saber.
+    </p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <!-- FEATURED: Yango -->
+    <div class="card featured">
+      <div class="card-img-wrap">
+        <img
+          class="card-img"
+          src="https://i0.wp.com/www.reimarufiles.com/wp-content/uploads/2026/03/EN-34.jpg?resize=1024%2C576&ssl=1"
+          alt="Yango — nuevo héroe"
+          loading="lazy"
+        >
+      </div>
+      <div class="card-body">
+        <div class="card-category">✦ Nuevo Héroe</div>
+        <div class="card-title">Yango llega al Gorge</div>
+        <p class="card-desc">
+          Un maestro del engaño formado en la Academia Jixia. Mudo desde niño, Yango aprendió a 
+          construir marionetas mecánicas con las que habla y combate. Su estilo de juego 
+          en carril de choque recompensa la precisión mecánica: lanza su marioneta para dañar 
+          y aturdir, intercambia posiciones con ella y libera cuerdas que ralentizan a sus rivales.
+          <br><br>
+          Disponible desde el 11 de marzo — <strong style="color:var(--gold)">294 token vouchers</strong> la primera semana (luego 588).
+        </p>
+        <span class="card-tag">Assassin · Carril de Choque</span>
+      </div>
+    </div>
+
+    <!-- Super Flow Day Perks -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img
+          class="card-img"
+          src="https://i0.wp.com/www.reimarufiles.com/wp-content/uploads/2026/03/EN-35.jpg?resize=819%2C1024&ssl=1"
+          alt="Super Flow Day Perks"
+          loading="lazy"
+          style="object-position: center top;"
+        >
+      </div>
+      <div class="card-body">
+        <div class="card-category">✦ Evento Activo</div>
+        <div class="card-title">Super Flow Day Perks</div>
+        <p class="card-desc">
+          Desde el 14 de marzo, recompensas limitadas para todos los jugadores: 
+          hasta 5,000 tokens gratuitos, 10 draws sin costo, 15 skins nuevas y el outfit 
+          exclusivo <em>Flowborn</em>. Incluye lluvia de tokens Ramadán del 20 al 22 de marzo 
+          con hasta 10,000 tokens.
+        </p>
+        <span class="card-tag">Hasta el 22 de Marzo</span>
+      </div>
+    </div>
+
+    <!-- Creatividad -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img
+          class="card-img"
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihshjdqS-8K9Jdmec1ITgiHFToRGD0jaw6NYYGz6dHJaBbuUv3BWmaAQOP0oClNja3w-F_14Zfw7xPCNv4RzyV6iimwV3Jp4pYdUBhuOliQ3lGGFp1si5h7IwDzK377y9mWVN84M_nqNah9HNHyNYmqBsXpFFqLE5BVUP4YXqspIIF1Mq6I5Yy1fw1AFFg/s640/hok-flow.jpg"
+          alt="Honor of Kings Flow Update"
+          loading="lazy"
+        >
+      </div>
+      <div class="card-body">
+        <div class="card-category">✦ Comunidad</div>
+        <div class="card-title">Diseña la próxima habilidad</div>
+        <p class="card-desc">
+          Desde el 15 de marzo, los jugadores pueden enviar propuestas de habilidades para héroes 
+          existentes. Las 10 mejores ideas se abren a votación, y la ganadora 
+          <strong style="color:var(--gold)">se implementará en una actualización futura</strong>. 
+          Participación abierta a toda la comunidad global.
+        </p>
+        <span class="card-tag">Creatividad · Super Flow Brawl</span>
+      </div>
+    </div>
+
+    <!-- India Launch -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <!-- Imagen placeholder con gradiente temático cuando no hay foto oficial -->
+        <div style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#1a0830 0%,#3a1060 40%,#7a1515 100%);display:flex;align-items:center;justify-content:center;font-family:'IM Fell English SC',serif;font-size:2.5rem;color:var(--gold-lt);letter-spacing:0.1em;text-shadow:0 0 30px rgba(200,168,75,0.6);">
+          🇮🇳 India
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">✦ Expansión Global</div>
+        <div class="card-title">Honor of Kings llega a India</div>
+        <p class="card-desc">
+          El 11 de marzo marcó el lanzamiento oficial en India, uno de los mercados móviles más 
+          grandes del mundo. Los desarrolladores ya confirmaron que un héroe inspirado en 
+          tradiciones indias está en desarrollo para celebrar la cultura local.
+        </p>
+        <span class="card-tag">Lanzamiento · Nuevo Héroe Próximamente</span>
+      </div>
+    </div>
+
+    <!-- Temporada 14 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <div style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#060814 0%,#0a1830 50%,#1a0830 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-family:'IM Fell English SC',serif;font-size:1.3rem;color:var(--gold-lt);letter-spacing:0.15em;text-shadow:0 0 20px rgba(200,168,75,0.6);">Season 14</div>
+          <div style="width:50px;height:1px;background:var(--gold);opacity:0.5;"></div>
+          <div style="font-family:'Cormorant SC',serif;font-size:0.62rem;letter-spacing:0.4em;color:var(--gold-dk);">ENE 16 — ABR 9</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">✦ Temporada 14</div>
+        <div class="card-title">Skins épicas gratis aún disponibles</div>
+        <p class="card-desc">
+          La Temporada 14 corre hasta el 9 de abril. El evento Spring Festival Clash 
+          (hasta el 20 de marzo) entrega <strong style="color:var(--gold)">dos skins épicas gratis</strong> 
+          — Arli y Haya — solo completando misiones y logins diarios. Sin costo alguno. 
+          Los tokens del evento expiran el 9 de abril.
+        </p>
+        <span class="card-tag">F2P Friendly · Hasta el 9 de Abril</span>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+
+  <!-- ESPORTS BANNER -->
+  <div class="esports-banner">
+    <img
+      src="https://i0.wp.com/www.reimarufiles.com/wp-content/uploads/2026/03/EN-38.jpg?fit=1920%2C1080&ssl=1"
+      alt="Honor of Kings Esports 2026"
+      loading="lazy"
+      style="object-position: center 30%;"
+    >
+    <div class="esports-banner-content">
+      <div class="esports-eyebrow">⚔ Próximamente ⚔</div>
+      <div class="esports-title">World Cup 2026<br>Riyadh · $3M Prize Pool</div>
+      <p class="esports-detail">
+        Del 30 de julio al 8 de agosto, Honor of Kings y Arena of Valor se unirán en el 
+        torneo más grande de la historia del juego, como parte del Esports World Cup en Arabia Saudita.
+        24 naciones también competirán en la Copa de Naciones de noviembre.
+      </p>
+      <div class="esports-pill">Esports World Cup · 2026</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Honor of Kings · Noticias</div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">
+      Página creada con fines informativos y de demostración.<br>
+      Todas las imágenes, nombres, logos y contenido pertenecen a
+      <a href="https://www.honorofkings.com" target="_blank">TiMi Studio Group / Level Infinite / Tencent Games</a>.<br>
+      Fuentes: <a href="https://www.reimarufiles.com" target="_blank">The Reimaru Files</a> ·
+      <a href="https://www.appspy.com" target="_blank">AppSpy</a> ·
+      <a href="https://pinoytechsaga.blogspot.com" target="_blank">PinoyTechSaga</a>.
+      Este sitio no tiene afiliación oficial con Honor of Kings.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
+
